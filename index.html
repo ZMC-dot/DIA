@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>诊断总览 · 故障智诊</title>
+  <meta name="description" content="设备故障深度学习诊断原型系统：多时间序列多模态融合、频谱分析、可解释诊断与边缘部署。">
+  <meta name="theme-color" content="#050a15">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('cmies-guard-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2356dcf5'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%23061018' stroke-width='2'/%3E%3Cpath d='M8 22h4l2-6 4 10 2-6 2 2h10' fill='none' stroke='%23061018' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar-contour" aria-hidden="true">
+        <svg viewBox="0 0 300 900" preserveAspectRatio="none">
+          <path d="M-40 120 C60 180 30 260 110 300 C180 335 160 430 230 470 C310 515 260 600 340 650"/>
+          <path d="M-60 240 C40 300 10 380 90 420 C160 455 140 550 210 590 C290 635 240 720 320 770"/>
+          <path d="M-20 500 C80 560 50 640 130 680 C200 715 180 810 260 850"/>
+          <path d="M-80 680 C20 740 -10 820 70 860 C140 895 120 990 200 1030"/>
+        </svg>
+      </div>
+
+      <div class="sidebar-top">
+        <a class="brand" href="#/overview" aria-label="故障智诊首页">
+          <span class="brand-mark">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <defs>
+                <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#bc9dff"/>
+                  <stop offset="0.5" stop-color="#56dcf5"/>
+                  <stop offset="1" stop-color="#45a6ff"/>
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="11" fill="url(#brandGradient)"/>
+              <circle cx="20" cy="20" r="12" fill="none" stroke="#05101f" stroke-width="2"/>
+              <path d="M8 22h4l2-6 4 10 2-6 2 2h10" fill="none" stroke="#05101f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="27.5" cy="12" r="2.6" fill="#05101f"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>故障智诊</strong>
+            <small>MINE GUARD · AI DIAGNOSIS</small>
+          </span>
+        </a>
+
+        <div class="mine-card">
+          <span class="mine-icon"><span class="ico" data-icon="factory"></span></span>
+          <div>
+            <span class="mine-label">监测对象 · 机电设备群</span>
+            <strong>山西 · 龙泉煤矿</strong>
+          </div>
+          <span class="mine-live"></span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="功能模块">
+        <div class="nav-section">诊断工作台</div>
+        <a class="nav-item" data-page="overview" href="#/overview">
+          <span class="nav-ico" data-icon="grid"></span><span>诊断总览</span><span class="nav-mark"></span>
+        </a>
+        <a class="nav-item" data-page="monitoring" href="#/monitoring">
+          <span class="nav-ico" data-icon="activity"></span><span>实时监测</span>
+        </a>
+        <a class="nav-item" data-page="spectrum" href="#/spectrum">
+          <span class="nav-ico" data-icon="bar"></span><span>频谱分析</span>
+        </a>
+        <a class="nav-item" data-page="diagnosis" href="#/diagnosis">
+          <span class="nav-ico" data-icon="brain"></span><span>融合诊断</span>
+        </a>
+        <a class="nav-item" data-page="explain" href="#/explain">
+          <span class="nav-ico" data-icon="eye"></span><span>可解释分析</span>
+        </a>
+
+        <div class="nav-section">模型与数据</div>
+        <a class="nav-item" data-page="training" href="#/training">
+          <span class="nav-ico" data-icon="cpu"></span><span>模型训练</span>
+        </a>
+        <a class="nav-item" data-page="evaluation" href="#/evaluation">
+          <span class="nav-ico" data-icon="target"></span><span>性能评估</span>
+        </a>
+        <a class="nav-item" data-page="dataset" href="#/dataset">
+          <span class="nav-ico" data-icon="database"></span><span>数据样本</span>
+        </a>
+
+        <div class="nav-section">工程落地</div>
+        <a class="nav-item" data-page="deployment" href="#/deployment">
+          <span class="nav-ico" data-icon="server"></span><span>部署推理</span>
+        </a>
+        <a class="nav-item" data-page="about" href="#/about">
+          <span class="nav-ico" data-icon="book"></span><span>模型说明</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="steady-widget">
+          <div class="steady-head"><span>模型置信度</span><span class="steady-live"><i></i>LIVE</span></div>
+          <div class="steady-main">
+            <div class="mini-ring" style="--value:96.8"><span>96.8</span></div>
+            <div class="steady-copy"><strong>MTMF-Net 在线</strong><small>多时间序列 · 多模态融合诊断</small></div>
+          </div>
+        </div>
+        <div class="sidebar-meta">
+          <span>多模态融合 · 设备故障诊断</span>
+          <span class="sidebar-status"><i class="live-dot"></i>模型在线 · 18 ms</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="menuBtn" type="button" aria-label="打开导航">
+            <span class="ico" data-icon="menu"></span>
+          </button>
+          <div class="heading">
+            <span class="heading-eyebrow" id="eyebrow">诊断工作台 / OVERVIEW</span>
+            <h1 id="pageTitle">诊断总览</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="device-select" id="deviceBtn" type="button" aria-label="切换监测设备">
+            <span class="device-select-dot tone-danger" id="deviceDot"></span>
+            <span class="device-select-copy"><small>当前设备</small><strong id="deviceName">主通风机</strong></span>
+            <code id="deviceCode">FAN-01</code>
+            <span class="ico" data-icon="chevron-down"></span>
+          </button>
+          <span class="tour-pill" id="tourPill"><i class="live-dot"></i>自动演示中</span>
+          <div class="live-chip"><span class="live-dot"></span><span>实时诊断运行中</span></div>
+          <button class="icon-btn" id="tourBtn" type="button" title="自动演示" aria-label="自动演示" aria-pressed="false">
+            <span class="ico" data-icon="play"></span>
+          </button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题" title="切换主题">
+            <span class="ico" data-icon="moon"></span>
+          </button>
+          <button class="icon-btn has-badge" id="bellBtn" type="button" aria-label="诊断通知">
+            <span class="ico" data-icon="bell"></span><i class="badge-dot"></i>
+          </button>
+          <div class="clock"><strong id="clockTime">16:14</strong><small id="clockDate">2026.12.24</small></div>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1"></main>
+
+      <footer class="app-footer">
+        <span>故障智诊 · 设备故障深度学习诊断原型系统</span>
+        <span class="footer-mid">MULTI-TIME-SERIES → MULTIMODAL FUSION → DIAGNOSIS</span>
+        <span>合成信号与代理推理 · 仅用于功能演示</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker" id="drawerKicker"></span>
+        <h2 id="drawerTitle"></h2>
+      </div>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭详情">
+        <span class="ico" data-icon="close"></span>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <noscript><div class="noscript">本原型系统需要启用 JavaScript 才能运行。</div></noscript>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/signals.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages-core.js"></script>
+  <script src="js/pages-diagnosis.js"></script>
+  <script src="js/pages-model.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
