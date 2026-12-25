@@ -17,7 +17,7 @@ function attentionGridHtml(matrix, compact = false) {
     ${matrix
       .map(
         (row, i) => `<div class="att-row">${short[MODALITY_ORDER[i]]}</div>${row
-          .map((v, j) => `<div class="att-cell" style="background:rgba(86,220,245,${(0.05 + v * 0.72).toFixed(2)})" data-tip="${esc(MODALITY_LABELS[MODALITY_ORDER[i]] + ' → ' + MODALITY_LABELS[MODALITY_ORDER[j]] + ' · 注意力 ' + (v * 100).toFixed(1) + '%')}">${Math.round(v * 100)}</div>`)
+          .map((v, j) => `<div class="att-cell" style="background:color-mix(in srgb, var(--accent) ${Math.round(5 + v * 72)}%, transparent)" data-tip="${esc(MODALITY_LABELS[MODALITY_ORDER[i]] + ' → ' + MODALITY_LABELS[MODALITY_ORDER[j]] + ' · 注意力 ' + (v * 100).toFixed(1) + '%')}">${Math.round(v * 100)}</div>`)
           .join('')}`
       )
       .join('')}
@@ -317,7 +317,7 @@ function renderExplain() {
           ${Array.from({ length: 12 }, (_, i) => `<div class="time-att-col">${i + 1}</div>`).join('')}
           ${MODALITY_ORDER.map(
             (id, i) => `<div class="time-att-row" title="${MODALITY_LABELS[id]}">${MODALITY_LABELS[id]}</div>${normalizedTime[i]
-              .map((v, j) => `<div class="time-att-cell" style="background:rgba(86,220,245,${(0.04 + v * 0.82).toFixed(2)})" data-tip="${esc(MODALITY_LABELS[id] + ' · token ' + (j + 1) + ' · ' + Math.round(v * 100) + '%')}"></div>`)
+              .map((v, j) => `<div class="time-att-cell" style="background:color-mix(in srgb, var(--accent) ${Math.round(4 + v * 82)}%, transparent)" data-tip="${esc(MODALITY_LABELS[id] + ' · token ' + (j + 1) + ' · ' + Math.round(v * 100) + '%')}"></div>`)
               .join('')}`
           ).join('')}
         </div>
@@ -402,7 +402,7 @@ function epochTicks(epoch) {
 }
 
 function confusionColor(v) {
-  return `rgba(86,220,245,${(0.025 + (v / 100) * 0.62).toFixed(2)})`;
+  return `color-mix(in srgb, var(--accent) ${Math.round(4 + (v / 100) * 64)}%, transparent)`;
 }
 
 function paintTraining(view) {

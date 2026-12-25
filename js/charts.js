@@ -194,14 +194,10 @@ function chartRadar({ axes, series, max = 100, width = 430, height = 330 }) {
 }
 
 function specColor(v) {
-  const stops = [
-    [5, 11, 27],
-    [13, 36, 83],
-    [27, 98, 158],
-    [76, 214, 230],
-    [247, 211, 108],
-    [255, 110, 97],
-  ];
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const stops = dark
+    ? [[31, 25, 20], [64, 42, 32], [108, 59, 40], [158, 78, 46], [209, 118, 70], [236, 167, 124]]
+    : [[246, 243, 235], [241, 219, 205], [230, 182, 152], [211, 128, 87], [184, 83, 48], [139, 58, 36]];
   const x = clamp(v, 0, 1) * (stops.length - 1);
   const i = Math.min(stops.length - 2, Math.floor(x));
   const t = x - i;

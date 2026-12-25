@@ -21,7 +21,7 @@ function mulberry32(seed) {
 
 const FAULT_CLASSES = [
   {
-    id: 'normal', name: '正常', en: 'Healthy', code: 'NORM', color: 'var(--c-1)', tone: 'good',
+    id: 'normal', name: '正常', en: 'Healthy', code: 'NORM', color: 'var(--good)', tone: 'good',
     severity: 0, health: 94, rul: 2400, description: '各模态特征处于健康基线，轴承与转子无明显异常频谱。',
   },
   {
@@ -231,7 +231,7 @@ const MODEL_CARD = [
 
 const state = {
   page: 'overview',
-  theme: document.documentElement.dataset.theme || 'dark',
+  theme: document.documentElement.dataset.theme || 'light',
   equipment: 'fan',
   fault: 'inner',
   seed: 20261224,

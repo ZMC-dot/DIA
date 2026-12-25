@@ -58,8 +58,8 @@ function renderOverview() {
     <section class="hero">
       <div class="hero-copy">
         <div class="hero-kicker"><span></span>设备健康态势 · ${dateLabel}</div>
-        <h2>让早期故障，<br>在停机之前<span class="hero-em">被看见</span>。</h2>
-        <p>以多速率时间序列为输入，融合振动、电流、温度、声学与过程量，构建跨模态注意力诊断模型，让微弱故障特征在演化早期显影。</p>
+        <h2>设备故障诊断<br><span class="hero-em">多时间序列多模态融合</span></h2>
+        <p>面向矿山机电设备，融合振动、电流、温度、声学与过程量的深度学习诊断原型，覆盖信号感知、特征分析、故障识别与可解释输出。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/diagnosis">${iconSvg('brain')}开始融合诊断</a>
           <a class="btn btn-ghost" href="#/monitoring">查看实时监测${iconSvg('arrow-right')}</a>

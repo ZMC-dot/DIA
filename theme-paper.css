@@ -1,0 +1,603 @@
+/* ==========================================================================
+   橘红纸感主题：暖白纸面、深褐墨色、低饱和橘红与赭石
+   默认使用浅色，同时保留克制的深色模式。
+   ========================================================================== */
+
+:root {
+  --font-num: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f0e8;
+  --bg-2: #f0e8dc;
+  --surface: #fffdf9;
+  --surface-2: #f3ebe0;
+  --surface-3: #e9dfd0;
+  --text: #241e1a;
+  --text-2: #4e443d;
+  --muted: #776c64;
+  --faint: #9d9289;
+  --border: rgba(62, 44, 34, .14);
+  --border-strong: rgba(62, 44, 34, .25);
+  --track: rgba(62, 44, 34, .085);
+  --accent-2: #b97830;
+  --danger: #a8472e;
+  --good: #5f7a4f;
+  --shadow: 0 18px 45px rgba(76, 50, 30, .09);
+  --shadow-soft: 0 8px 24px rgba(76, 50, 30, .06);
+  --grid: rgba(62, 44, 34, .07);
+  --glass: rgba(246, 240, 232, .95);
+  --hub-g1: #f3ebe0;
+  --hub-g2: #fffdf9;
+  --btn-primary-text: #fffaf4;
+  --tooltip-bg: #2b211b;
+  --scrim: rgba(38, 28, 21, .38);
+  --c-1: #4e79a7;
+  --c-2: #f28e2b;
+  --c-3: #76b7b2;
+  --c-4: #e15759;
+  --c-5: #b07aa1;
+  --c-6: #c9a83a;
+  --c-7: #9c755f;
+  --c-electric: #4e79a7;
+  --c-solar: #f2a03d;
+  --c-gas: #b07aa1;
+  --c-mint: #59a14f;
+  --c-water: #6fafd0;
+  --c-amber: #d9ae3e;
+  --c-sky: #a0cbe8;
+  --c-rose: #e15759;
+  --lane-bg: #f8ecdf;
+  --chip-bg: #fff8f0;
+  --kg-pattern-bg: #f7ebdf;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1916;
+  --bg-2: #241d19;
+  --surface: #29211c;
+  --surface-2: #30261f;
+  --surface-3: #392c24;
+  --text: #f0e7de;
+  --text-2: #cbc0b6;
+  --muted: #a89b90;
+  --faint: #86796f;
+  --border: rgba(238, 224, 208, .14);
+  --border-strong: rgba(238, 224, 208, .26);
+  --track: rgba(238, 224, 208, .08);
+  --accent-2: #e0a462;
+  --danger: #de7d67;
+  --good: #a4b98c;
+  --shadow: 0 18px 45px rgba(0, 0, 0, .28);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, .2);
+  --grid: rgba(238, 224, 208, .06);
+  --glass: rgba(30, 25, 22, .94);
+  --hub-g1: #33271f;
+  --hub-g2: #28201b;
+  --btn-primary-text: #1f1712;
+  --tooltip-bg: #100c09;
+  --scrim: rgba(8, 5, 3, .55);
+  --c-1: #82a8d6;
+  --c-2: #f4a65c;
+  --c-3: #8dccc7;
+  --c-4: #ee8586;
+  --c-5: #c7a1bd;
+  --c-6: #dbbe62;
+  --c-7: #be9c86;
+  --c-electric: #82a8d6;
+  --c-solar: #f2b15f;
+  --c-gas: #c7a1bd;
+  --c-mint: #8dcb85;
+  --c-water: #8bc3e0;
+  --c-amber: #e8ca6e;
+  --c-sky: #b2d8f0;
+  --c-rose: #ee8586;
+  --lane-bg: #2e241e;
+  --chip-bg: #3b2f26;
+  --kg-pattern-bg: #392d24;
+}
+
+:root[data-app="energy"][data-theme="light"] {
+  --bg: #fffaf4;
+  --bg-2: #fbf3e9;
+  --surface: #ffffff;
+  --surface-2: #fcf6ed;
+  --surface-3: #f6ecdf;
+  --text: #2a211c;
+  --text-2: #5c4c43;
+  --muted: #88776c;
+  --faint: #ac9c91;
+  --border: rgba(87, 60, 40, .12);
+  --border-strong: rgba(87, 60, 40, .22);
+  --track: rgba(87, 60, 40, .075);
+  --accent: #d95b29;
+  --accent-strong: #b0461f;
+  --accent-soft: rgba(217, 91, 41, .12);
+  --accent-2: #e29a45;
+  --danger: #b94d33;
+  --shadow: 0 14px 36px rgba(76, 50, 30, .07);
+  --shadow-soft: 0 4px 16px rgba(76, 50, 30, .05);
+  --grid: rgba(87, 60, 40, .06);
+  --glass: rgba(255, 251, 246, .96);
+  --hub-g1: #fff5e9;
+  --hub-g2: #ffffff;
+  --c-1: #3f72b5;
+  --c-2: #e58a2d;
+  --c-3: #5fa9a4;
+  --c-4: #d95357;
+  --c-5: #a66e9a;
+  --c-6: #c3a134;
+  --c-7: #946a54;
+  --c-electric: #3f72b5;
+  --c-solar: #e89a36;
+  --c-gas: #a66e9a;
+  --c-mint: #4f9b48;
+  --c-water: #6fb3d8;
+  --c-amber: #d8ab36;
+  --c-sky: #7fb5dd;
+  --c-rose: #d95357;
+  --lane-bg: #fdf3e7;
+  --chip-bg: #fffaf3;
+  --kg-pattern-bg: #fbf0e4;
+}
+:root[data-app="fault"][data-theme="light"] {
+  --accent: #c2532c;
+  --accent-strong: #973b1d;
+  --accent-soft: rgba(194, 83, 44, .12);
+}
+:root[data-app="energy"][data-theme="dark"] {
+  --accent: #e7a07d;
+  --accent-strong: #f0b79d;
+  --accent-soft: rgba(231, 160, 125, .15);
+}
+:root[data-app="fault"][data-theme="dark"] {
+  --accent: #e7a07d;
+  --accent-strong: #f0b79d;
+  --accent-soft: rgba(231, 160, 125, .15);
+}
+
+html, body { background: var(--bg); }
+body { font-size: 15px; line-height: 1.62; }
+body::before, body::after, .ambient, .sidebar-contour { display: none !important; }
+.tone-good { --tone: var(--good) !important; }
+
+/* 去除高饱和装饰与“仪表盘”式光效 */
+.brand-mark { box-shadow: none !important; }
+.brand-mark svg rect { fill: var(--accent) !important; }
+.brand-copy strong { font-size: 21px !important; letter-spacing: .04em !important; font-weight: 600 !important; }
+.brand-copy small, .card-eyebrow, .heading-eyebrow, .hero-kicker, .hero-panel-head,
+.about-side-label, .research-en, .footer-mid, .sidebar-contour, .steady-live,
+.topbar .live-chip { display: none !important; }
+
+.app { background: var(--bg); }
+.sidebar { background: var(--surface) !important; border-right: 1px solid var(--border); }
+.topbar {
+  background: var(--glass) !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  height: 76px;
+}
+.heading h1 { font-size: 24px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.main { background: var(--bg); }
+.view { padding-top: 28px; }
+.app-footer { border-top: 1px solid var(--border); padding-top: 18px; color: var(--faint); font-size: 11px; }
+
+.nav-section { font-size: 11px !important; letter-spacing: .04em !important; color: var(--faint) !important; }
+.nav-item { height: 43px; font-size: 14px !important; color: var(--text-2); border-radius: 8px; }
+.nav-item:hover { background: var(--surface-2) !important; }
+.nav-item.is-active { background: var(--accent-soft) !important; color: var(--text) !important; }
+.nav-item.is-active::before { background: var(--accent) !important; box-shadow: none !important; }
+.nav-ico { width: 19px; height: 19px; }
+.nav-item .nav-ico { color: var(--muted); }
+.nav-item.is-active .nav-ico { color: var(--accent); }
+
+.mine-card, .steady-widget { background: var(--surface-2) !important; border-color: var(--border) !important; box-shadow: none !important; }
+.mine-label { font-size: 11px !important; }
+.mine-card strong { font-size: 13px !important; }
+.steady-head { font-size: 11px !important; }
+.steady-copy strong { font-size: 13px !important; }
+.steady-copy small { font-size: 11px !important; }
+.sidebar-meta { font-size: 10.5px !important; }
+.sidebar-status { font-size: 10.5px !important; }
+.mine-live, .live-dot, .device-select-dot, .badge-dot { box-shadow: none !important; }
+
+.card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 13px !important;
+  box-shadow: var(--shadow-soft) !important;
+  padding: 23px !important;
+}
+.card::after { display: none !important; }
+.card-head { margin-bottom: 16px; }
+.card-head h3 { font-size: 20px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.card-head p { font-size: 13px !important; line-height: 1.6 !important; color: var(--muted); }
+.card p { font-size: 12.5px !important; line-height: 1.65 !important; }
+.card small { line-height: 1.45; }
+small { font-size: 11px !important; }
+.card-tools { gap: 9px; }
+.chip {
+  background: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+  font-size: 12px !important;
+  height: 30px;
+  border-radius: 8px;
+}
+.chip .icon { color: var(--muted); }
+.pill { font-size: 11.5px !important; min-height: 25px; border-radius: 7px; }
+.btn { font-size: 13px !important; height: 40px; border-radius: 8px; }
+.btn-primary {
+  background: var(--accent) !important;
+  color: var(--btn-primary-text) !important;
+  box-shadow: none !important;
+}
+.btn-primary:hover { background: var(--accent-strong) !important; box-shadow: none !important; }
+.btn-soft { background: var(--accent-soft) !important; border-color: color-mix(in srgb, var(--accent) 24%, var(--border)) !important; color: var(--accent) !important; }
+.btn-ghost { background: transparent !important; border-color: var(--border) !important; }
+.btn-sm { height: 32px; font-size: 12px !important; }
+.icon-btn { background: var(--surface) !important; border-color: var(--border) !important; border-radius: 8px; }
+.segmented { background: var(--surface-2) !important; border-color: var(--border) !important; border-radius: 8px; }
+.segmented button { font-size: 12px !important; height: 27px; }
+.segmented button.is-active { box-shadow: none !important; background: var(--surface) !important; color: var(--accent) !important; }
+.link-arrow { font-size: 12px !important; }
+.device-select { background: var(--surface) !important; border-color: var(--border) !important; }
+.device-select-copy small { font-size: 10px !important; }
+.device-select-copy strong { font-size: 12px !important; }
+.device-select code { font-size: 10px !important; background: var(--surface-2) !important; }
+.clock strong { font-size: 17px !important; }
+.clock small { font-size: 10.5px !important; }
+.tour-pill { background: var(--surface-2) !important; border-color: var(--border) !important; color: var(--text-2) !important; font-size: 11px !important; }
+
+.lead-bar { background: var(--surface) !important; box-shadow: none !important; padding: 16px 18px; }
+.lead-copy strong { font-size: 15px !important; font-weight: 600 !important; }
+.lead-copy p { font-size: 13px !important; line-height: 1.6 !important; }
+.lead-icon { width: 40px; height: 40px; }
+.fault-select-wrap { background: var(--surface-2) !important; border-color: var(--border) !important; height: 32px; font-size: 11px !important; }
+.fault-select-wrap select { font-size: 12px !important; }
+
+.hero {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+  padding: 30px !important;
+  min-height: 0 !important;
+}
+.hero::before, .hero::after { display: none !important; }
+.about-hero {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+  padding: 30px !important;
+}
+.about-hero::after { display: none !important; }
+.about-hero-side { background: var(--surface-2) !important; border-color: var(--border) !important; backdrop-filter: none !important; box-shadow: none !important; }
+.hero h2 { font-size: 38px !important; line-height: 1.35 !important; letter-spacing: 0 !important; font-weight: 600 !important; }
+.hero-copy > p { font-size: 14.5px !important; line-height: 1.85 !important; margin: 16px 0 20px !important; color: var(--text-2) !important; }
+.hero-actions .btn { height: 43px; }
+.hero-meta { font-size: 12px !important; gap: 16px !important; margin-top: 18px !important; }
+.hero-meta b { font-size: 13px !important; }
+.hero-panel {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 13px !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  padding: 18px !important;
+}
+.hero-panel-note { font-size: 12px !important; line-height: 1.6 !important; }
+.hero-panel-stats { border-top-color: var(--border) !important; margin-top: 12px !important; padding-top: 12px !important; }
+.hero-panel-stats span { font-size: 11px !important; }
+.hero-panel-stats strong { font-size: 19px !important; }
+.hero-signal-row { font-size: 11px !important; padding: 8px 10px !important; }
+.hero-diagnosis-top strong { font-size: 13px !important; }
+.hero-device-code { font-size: 10px !important; }
+.hero-fault-pill { font-size: 10px !important; }
+
+.kpi-grid { gap: 15px !important; }
+.kpi-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  min-height: 142px;
+  padding: 17px 17px 14px !important;
+}
+.kpi-card::before { display: none !important; }
+.kpi-label { font-size: 12px !important; }
+.kpi-icon { width: 32px; height: 32px; border-radius: 8px; }
+.kpi-value { margin-top: 12px !important; }
+.kpi-value .num { font-size: 32px !important; font-weight: 600 !important; }
+.kpi-grid.cols-6 .kpi-value .num { font-size: 30px !important; }
+.kpi-unit { font-size: 12px !important; }
+.kpi-bottom { margin-top: 12px !important; padding-right: 0 !important; flex-wrap: wrap !important; }
+.kpi-grid.cols-6 .kpi-bottom { padding-right: 0 !important; }
+.kpi-delta { font-size: 11px !important; }
+.kpi-hint { font-size: 11px !important; }
+.kpi-spark { display: none !important; }
+
+.legend { font-size: 12px !important; gap: 13px; }
+.chart-axis-text { font-size: 12px !important; }
+.chart-axis-title { font-size: 12px !important; }
+.chart-foot { font-size: 11px !important; line-height: 1.5; color: var(--muted); }
+.chart-gridline { stroke: var(--grid); }
+.radar-label { font-size: 11px !important; }
+.signal-marker-label { font-size: 9.5px !important; }
+.topo-lane { fill: var(--lane-bg) !important; }
+.topo-chip-bg { fill: var(--chip-bg) !important; }
+.kg-pattern-bg { fill: var(--kg-pattern-bg) !important; stroke: var(--border) !important; }
+.topo-hub { stroke: var(--border) !important; }
+.flow-node-core { stroke: var(--surface) !important; }
+.co-center { stroke: var(--border) !important; }
+.gradcam-legend > i { background: linear-gradient(90deg, #f6f3eb, #f1dbcd, #e6b698, #d38057, #b85330, #8b3a24) !important; }
+:root[data-theme="dark"] .gradcam-legend > i { background: linear-gradient(90deg, #1f1914, #402a20, #6c3b28, #9e4e2e, #d17646, #eca77c) !important; }
+.flow-edge-label { font-size: 11px !important; }
+.flow-node-name { font-size: 12px !important; }
+.flow-node-prob { font-size: 10.5px !important; }
+.flow-node-code { font-size: 12.5px !important; }
+
+.data-table { font-size: 13px !important; }
+.data-table th { font-size: 11.5px !important; padding: 10px 9px !important; }
+.data-table td { font-size: 12.5px !important; padding: 12px 9px !important; }
+.table-foot { font-size: 11px !important; }
+.method-name, .score-cell b, .confidence-cell b, .scenario-id b { font-size: 10.5px !important; }
+
+/* ---- 稳态智擎 · 专属 ---- */
+.event-tag { font-size: 10px !important; height: 20px; }
+.event-head strong { font-size: 13px !important; }
+.event-time { font-size: 11px !important; }
+.event-content p, .event-content .card p { font-size: 12px !important; }
+.event-foot { font-size: 10.5px !important; }
+.scenario-mini { font-size: 11.5px !important; }
+.scenario-mini b { font-size: 11px !important; }
+.scenario-path { font-size: 11.5px !important; }
+.scenario-path strong { font-size: 12px !important; }
+.mini-stats span { font-size: 10.5px !important; }
+.mini-stats strong { font-size: 24px !important; }
+.mini-chart-head { font-size: 11px !important; }
+.knowledge-tags span { font-size: 10.5px !important; }
+.knowledge-mini-foot { font-size: 10.5px !important; }
+.device-main strong { font-size: 13px !important; }
+.device-main small { font-size: 11px !important; }
+.device-health b { font-size: 17px !important; }
+.device-health small { font-size: 10px !important; }
+.asset-title h3 { font-size: 18px !important; }
+.asset-group { font-size: 10px !important; }
+.asset-note { font-size: 12px !important; }
+.asset-metric span { font-size: 10.5px !important; }
+.asset-metric strong { font-size: 25px !important; }
+.asset-metric strong.small { font-size: 13px !important; }
+.signal-chip span { font-size: 10px !important; }
+.signal-chip strong { font-size: 12px !important; }
+.env-head { font-size: 10px !important; }
+.env-value { font-size: 22px !important; }
+.env-delta { font-size: 10px !important; }
+.corr-cell { font-size: 10.5px !important; }
+.corr-col, .corr-row { font-size: 9.5px !important; }
+.corr-insights > div { font-size: 11px !important; }
+.channel-main strong { font-size: 12px !important; }
+.channel-main small { font-size: 10.5px !important; }
+.channel-rate strong { font-size: 11px !important; }
+.channel-rate small { font-size: 9.5px !important; }
+.channel-foot { font-size: 10.5px !important; }
+.topo-name { font-size: 15px !important; }
+.topo-value { font-size: 12px !important; }
+.topo-hub-title { font-size: 21px !important; }
+.topo-hub-sub { font-size: 11.5px !important; }
+.topo-chip-name { font-size: 12px !important; }
+.topo-chip-value { font-size: 10.5px !important; }
+.topo-hub-status { font-size: 11px !important; }
+.topo-hub-foot { font-size: 11px !important; }
+.topo-hub-note { font-size: 9.5px !important; }
+.topo-foot { font-size: 10.5px !important; }
+.node-profile-title h3 { font-size: 18px !important; }
+.node-profile-title span { font-size: 10px !important; }
+.node-attr-head { font-size: 10.5px !important; }
+.outgoing-row { font-size: 11.5px !important; }
+.outgoing-row b { font-size: 10.5px !important; }
+.graph-legend { font-size: 11px !important; }
+.graph-foot { font-size: 10.5px !important; }
+.graph-health span { font-size: 10px !important; }
+.graph-health strong { font-size: 12px !important; }
+.compact-log-item p { font-size: 11.5px !important; }
+.kg-label, .kg-pattern-label { font-size: 13px !important; }
+.kg-code { font-size: 12px !important; }
+.kg-focus-desc { font-size: 11.5px !important; }
+.kg-linked-row { font-size: 11px !important; }
+.kg-transfer-status { font-size: 10px !important; }
+.pipeline-head h3 { font-size: 18px !important; }
+.pipeline-note { font-size: 11px !important; }
+.pipe-copy strong { font-size: 13px !important; }
+.pipe-copy p { font-size: 11px !important; }
+.pipe-copy small { font-size: 10px !important; }
+.scenario-code { font-size: 16px !important; }
+.scenario-focus-title h3 { font-size: 17px !important; }
+.scenario-desc { font-size: 12px !important; }
+.feature-chips span { font-size: 10.5px !important; }
+.scenario-metrics-mini span { font-size: 9.5px !important; }
+.scenario-metrics-mini strong { font-size: 15px !important; }
+.quality-grid span { font-size: 10px !important; }
+.quality-note { font-size: 10px !important; }
+.co-name { font-size: 12px !important; }
+.co-center-title { font-size: 12px !important; }
+.co-center-sub { font-size: 9.5px !important; }
+.transfer-chips span { font-size: 10.5px !important; }
+.evidence-item strong { font-size: 12.5px !important; }
+.evidence-item span { font-size: 10px !important; }
+.evidence-item p { font-size: 12px !important; }
+.method-row, .missing-bar-row { font-size: 12px !important; }
+.method-row > b, .missing-bar-row b { font-size: 11.5px !important; }
+.method-row > small { font-size: 10.5px !important; }
+.conclusion-list p { font-size: 12px !important; }
+.method-note p { font-size: 12px !important; }
+.ablation-name { font-size: 12px !important; }
+.ablation-note, .sim-note { font-size: 10.5px !important; }
+.benefit-label { font-size: 12px !important; }
+.benefit-card > small { font-size: 10.5px !important; }
+.schedule-label { font-size: 11px !important; }
+.schedule-hour { font-size: 9.5px !important; }
+.plan-switch-name { font-size: 12px !important; }
+.plan-switch-meta { font-size: 10px !important; }
+.instruction-row { font-size: 11.5px !important; }
+.instruction-row b { font-size: 11px !important; }
+.constraint-item strong { font-size: 11.5px !important; }
+.constraint-item small { font-size: 10px !important; }
+.dispatch-hour-head strong { font-size: 22px !important; }
+.dispatch-insight span { font-size: 10px !important; }
+.dispatch-insight strong { font-size: 16px !important; }
+.dispatch-insight em { font-size: 9.5px !important; }
+.scale-bars > div { font-size: 10.5px !important; }
+.scale-bars b { font-size: 10px !important; }
+.lab-control-head span { font-size: 12px !important; }
+.lab-control-head output { font-size: 12px !important; }
+.lab-scale { font-size: 9.5px !important; }
+.lab-fault-row label { font-size: 12px !important; }
+.lab-fault-row select { font-size: 12px !important; }
+.lab-fault-row > span { font-size: 10.5px !important; }
+.preset-card strong { font-size: 11.5px !important; }
+.preset-card small { font-size: 10px !important; }
+.lab-hint-panel strong { font-size: 11px !important; }
+.lab-hint-panel small { font-size: 9.5px !important; }
+.about-hero h2 { font-size: 36px !important; line-height: 1.4 !important; font-weight: 600 !important; }
+.about-hero-copy > p { font-size: 14px !important; line-height: 1.8 !important; }
+.about-meta { font-size: 12px !important; }
+.about-goal > p { font-size: 14px !important; }
+.research-card h4 { font-size: 14px !important; }
+.research-card p { font-size: 12.5px !important; }
+.research-tags span { font-size: 10.5px !important; }
+.question-item h4 { font-size: 12.5px !important; }
+.question-item p { font-size: 12px !important; }
+.innovation-item h4 { font-size: 12.5px !important; }
+.innovation-item p { font-size: 12px !important; }
+.timeline-year strong { font-size: 26px !important; }
+.timeline-card p { font-size: 12px !important; }
+.timeline-card small { font-size: 10.5px !important; }
+.outcome-item > strong { font-size: 12.5px !important; }
+.outcome-item > p { font-size: 10.5px !important; }
+.about-disclaimer { font-size: 12px !important; }
+
+/* ---- 故障智诊 · 专属 ---- */
+.equip-code { font-size: 10px !important; }
+.equip-health b { font-size: 18px !important; }
+.equip-card h4 { font-size: 13px !important; }
+.equip-card p { font-size: 10.5px !important; }
+.equip-diagnosis { font-size: 10.5px !important; }
+.snapshot-code { font-size: 10px !important; }
+.snapshot-identity h4 { font-size: 16px !important; }
+.snapshot-identity p { font-size: 11px !important; }
+.snapshot-quality span { font-size: 9.5px !important; }
+.snapshot-quality strong { font-size: 13px !important; }
+.prob-row { font-size: 11.5px !important; }
+.prob-row b { font-size: 10.5px !important; }
+.contrib-row { font-size: 11px !important; }
+.contrib-row b { font-size: 10.5px !important; }
+.scale-head { font-size: 11px !important; }
+.snapshot-tags { gap: 6px; }
+.sensor-main strong { font-size: 12.5px !important; }
+.sensor-main small { font-size: 10.5px !important; }
+.sensor-foot { font-size: 10.5px !important; }
+.rate-name { font-size: 11.5px !important; }
+.rate-fs, .rate-duration { font-size: 10.5px !important; }
+.rate-foot { font-size: 10.5px !important; }
+.monitor-stat span { font-size: 10.5px !important; }
+.monitor-stat strong { font-size: 19px !important; }
+.monitor-stat small { font-size: 9.5px !important; }
+.peak-code { font-size: 10px !important; }
+.peak-row strong { font-size: 11.5px !important; }
+.peak-row small { font-size: 10px !important; }
+.peak-observed { font-size: 11px !important; }
+.bearing-meta span { font-size: 10.5px !important; }
+.bearing-meta b { font-size: 11.5px !important; }
+.td-stat span { font-size: 11px !important; }
+.td-stat strong { font-size: 22px !important; }
+.fault-insight strong { font-size: 12.5px !important; }
+.fault-insight p { font-size: 12px !important; }
+.model-stage strong { font-size: 13px !important; }
+.model-stage p { font-size: 11px !important; }
+.model-stage small { font-size: 10px !important; }
+.model-foot { font-size: 10.5px !important; }
+.result-copy h3 { font-size: 23px !important; }
+.result-copy p { font-size: 12px !important; }
+.result-metrics span { font-size: 10.5px !important; }
+.result-metrics strong { font-size: 18px !important; }
+.result-rule { font-size: 11px !important; }
+.infer-progress span { font-size: 10px !important; }
+.contrib-note { font-size: 11px !important; }
+.missing-status { font-size: 11.5px !important; }
+.missing-status strong { font-size: 14px !important; }
+.att-grid > div { font-size: 9.5px !important; }
+.att-col, .att-row { font-size: 9.5px !important; }
+.att-legend { font-size: 9.5px !important; }
+.modality-toggle { font-size: 10.5px !important; }
+.modality-toggle small { font-size: 9.5px !important; }
+.modality-hint { font-size: 10.5px !important; }
+.gradcam-wrap, .gradcam-legend { font-size: 10px !important; }
+.time-att-grid > div { font-size: 8.5px !important; }
+.time-att-row { font-size: 9px !important; }
+.evidence-chain .evidence-item p { font-size: 12px !important; }
+.evidence-summary { font-size: 12px !important; }
+.band-row { font-size: 11.5px !important; }
+.band-insight { font-size: 10.5px !important; }
+.counterfactual-name { font-size: 11.5px !important; }
+.counterfactual-row > div { font-size: 10px !important; }
+.counterfactual-row > small { font-size: 9.5px !important; }
+.config-row span, .config-row b { font-size: 11px !important; }
+.confusion-grid > div { font-size: 8.5px !important; }
+.conf-col, .conf-row { font-size: 8px !important; }
+.class-dist-row { font-size: 11.5px !important; }
+.class-dist-row b { font-size: 10.5px !important; }
+.augment-row { font-size: 10.5px !important; }
+.augment-row em { font-size: 10px !important; }
+.sample-meta { font-size: 10.5px !important; }
+.spec-row strong { font-size: 11.5px !important; }
+.spec-row small { font-size: 10px !important; }
+.spec-note { font-size: 10.5px !important; }
+.deploy-step strong { font-size: 12.5px !important; }
+.deploy-step p { font-size: 11px !important; }
+.code-block { font-size: 11px !important; }
+.deploy-note { font-size: 10.5px !important; }
+.model-card-row span, .model-card-row b { font-size: 11px !important; }
+.loss-grid span { font-size: 11px !important; }
+.loss-grid strong { font-size: 12px !important; }
+.loss-grid p { font-size: 11.5px !important; }
+.formula-row span { font-size: 10px !important; }
+.formula-row code { font-size: 10px !important; }
+.about-hero-side p { font-size: 11px !important; }
+
+@media (max-width: 980px) {
+  .hero h2 { font-size: 32px !important; }
+  .about-hero h2 { font-size: 32px !important; }
+  .card-head h3 { font-size: 18px !important; }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 14.5px; }
+  .view { padding-top: 18px; }
+  .heading h1 { font-size: 21px !important; }
+  .card { padding: 18px !important; }
+  .card-head h3 { font-size: 17px !important; }
+  .card-head p { font-size: 12px !important; }
+  .hero { padding: 22px !important; }
+  .hero h2 { font-size: 28px !important; }
+  .hero-copy > p { font-size: 13.5px !important; }
+  .about-hero h2 { font-size: 28px !important; }
+  .kpi-value .num { font-size: 28px !important; }
+  .kpi-grid.cols-6 .kpi-value .num { font-size: 27px !important; }
+  .kpi-card { min-height: 132px; padding: 14px !important; }
+}
+
+@media (max-width: 520px) {
+  .card-head h3 { font-size: 16px !important; }
+  .hero h2 { font-size: 26px !important; }
+  .kpi-value .num { font-size: 25px !important; }
+  .kpi-grid.cols-6 .kpi-value .num { font-size: 24px !important; }
+  .chart-axis-text { font-size: 11px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

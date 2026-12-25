@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light" data-app="fault">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>诊断总览 · 故障智诊</title>
   <meta name="description" content="设备故障深度学习诊断原型系统：多时间序列多模态融合、频谱分析、可解释诊断与边缘部署。">
-  <meta name="theme-color" content="#050a15">
+  <meta name="theme-color" content="#f4f1e9">
   <script>
     try {
-      const savedTheme = localStorage.getItem('cmies-guard-theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+      const savedTheme = localStorage.getItem('cmies-guard-theme-paper');
+      document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
     } catch (e) {}
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2356dcf5'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%23061018' stroke-width='2'/%3E%3Cpath d='M8 22h4l2-6 4 10 2-6 2 2h10' fill='none' stroke='%23061018' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23c2532c'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%23fffaf4' stroke-width='2'/%3E%3Cpath d='M8 22h4l2-6 4 10 2-6 2 2h10' fill='none' stroke='%23fffaf4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-paper.css">
 </head>
 <body>
   <a class="skip-link" href="#view">跳到主要内容</a>

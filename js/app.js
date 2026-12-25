@@ -107,7 +107,7 @@ function setTheme(theme) {
   state.theme = theme;
   document.documentElement.dataset.theme = theme;
   try {
-    localStorage.setItem('cmies-guard-theme', theme);
+    localStorage.setItem('cmies-guard-theme-paper', theme);
   } catch (err) {
     /* 本地存储不可用不影响演示 */
   }
@@ -278,7 +278,7 @@ function initTooltip() {
 
 function initShell() {
   hydrateIcons(document);
-  setTheme(document.documentElement.dataset.theme || 'dark');
+  setTheme(document.documentElement.dataset.theme || 'light');
   updateClock();
   setInterval(updateClock, 1000);
 

@@ -8,6 +8,8 @@ let html = fs.readFileSync(htmlPath, 'utf8');
 
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 html = html.replace('<link rel="stylesheet" href="styles.css">', `<style>\n${css}\n</style>`);
+const themeCss = fs.readFileSync(path.join(root, 'theme-paper.css'), 'utf8');
+html = html.replace('<link rel="stylesheet" href="theme-paper.css">', `<style>\n${themeCss}\n</style>`);
 
 let count = 0;
 html = html.replace(/<script src="(js\/[^"]+)"><\/script>/g, (_, relative) => {
